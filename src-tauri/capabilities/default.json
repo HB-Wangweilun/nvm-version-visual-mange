@@ -1,0 +1,61 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "shell:default",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "nvmList",
+          "cmd": "nvm",
+          "args": ["list"]
+        },
+        {
+          "name": "nvmListAvailable",
+          "cmd": "nvm",
+          "args": ["list", "available"]
+        },
+        {
+          "name": "nvmInstall",
+          "cmd": "nvm",
+          "args": [
+            "install",
+            {
+              "validator": "\\S+"
+            }
+          ]
+        },
+        {
+          "name": "nvmUninstall",
+          "cmd": "nvm",
+          "args": [
+            "uninstall",
+            {
+              "validator": "\\S+"
+            }
+          ]
+        },
+        {
+          "name": "nvmUse",
+          "cmd": "nvm",
+          "args": [
+            "use",
+            {
+              "validator": "\\S+"
+            }
+          ]
+        },
+        {
+          "name": "nvmVersion",
+          "cmd": "nvm",
+          "args": ["version"]
+        }
+      ]
+    }
+  ]
+}

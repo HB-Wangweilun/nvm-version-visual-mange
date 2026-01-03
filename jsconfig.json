@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    // 对baseUrl进行配置
+    "baseUrl": "./",
+    // 对paths进行映射配置
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+.downed_box {
+  display: flex;
+  width: 100%;
+  position: relative;
+  height: 100%;
+
+  .downed_list_box {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 6px 6px 6px;
+    width: 100%;
+    gap: 2px;
+
+    .downed_item_box {
+      user-select: none;
+      width: 100%;
+      //   border: 1px solid red;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 8px;
+      cursor: pointer;
+
+      .left_box {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px;
+
+        .icon {
+          width: 20px;
+          height: 20px;
+        }
+
+        .version_no {
+          font-size: 14px;
+          position: relative;
+          top: 1px;
+          letter-spacing: 0.2px;
+        }
+
+        .using {
+          transform: scale(0.8);
+        }
+      }
+
+      .right_box {
+        display: flex;
+        align-items: center;
+
+        .btn {
+          transform: scale(0.9);
+
+          .btn_content {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            .icon {
+              width: 20px;
+              position: relative;
+              top: 1px;
+            }
+            .icon.uninstall {
+              width: 18px;
+            }
+            .btn_text {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+    }
+
+    .downed_item_box:hover {
+      background-color: rgba(green, 0.04);
+    }
+  }
+
+  .loader_box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}

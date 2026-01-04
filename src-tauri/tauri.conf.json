@@ -12,9 +12,10 @@
   "app": {
     "windows": [
       {
-        "title": "nvm版本可视化管理工具",
+        "title": "nvm版本可视化管理工具-v0.1.0",
         "width": 800,
-        "height": 600
+        "height": 600,
+        "center": true
       }
     ],
     "security": {

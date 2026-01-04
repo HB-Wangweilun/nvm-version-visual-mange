@@ -1,0 +1,13 @@
+.loading_modal {
+  width: 240px;
+  footer {
+    display: none;
+  }
+}
+.loader_box {
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

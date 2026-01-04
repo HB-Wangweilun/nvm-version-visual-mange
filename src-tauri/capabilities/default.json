@@ -2,7 +2,9 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capability for the main window",
-  "windows": ["main"],
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
     "opener:default",
@@ -13,12 +15,17 @@
         {
           "name": "nvmList",
           "cmd": "nvm",
-          "args": ["list"]
+          "args": [
+            "list"
+          ]
         },
         {
           "name": "nvmListAvailable",
           "cmd": "nvm",
-          "args": ["list", "available"]
+          "args": [
+            "list",
+            "available"
+          ]
         },
         {
           "name": "nvmInstall",
@@ -53,9 +60,12 @@
         {
           "name": "nvmVersion",
           "cmd": "nvm",
-          "args": ["version"]
+          "args": [
+            "version"
+          ]
         }
       ]
-    }
+    },
+    "dialog:default"
   ]
 }

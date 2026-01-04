@@ -68,7 +68,7 @@ export const installVersion = (version) => {
  */
 export const unInstallVersion = (version) => {
   return new Promise((resolve, reject) => {
-    Command.create("nvmUnInstall", ["uninstall", version])
+    Command.create("nvmUninstall", ["uninstall", version])
       .execute()
       .then((res) => {
         if (res.stdout.includes("done")) {

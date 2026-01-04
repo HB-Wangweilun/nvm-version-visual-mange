@@ -21,6 +21,7 @@
       justify-content: space-between;
       border-radius: 8px;
       cursor: pointer;
+      position: relative;
 
       .left_box {
         display: flex;
@@ -82,23 +83,28 @@
 
     .downed_item_box::after {
       content: "";
-      width: 0px;
+      width: 0%;
       height: 2px;
       position: absolute;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      // transform: translateX(-50%);
+      transition: 0.36s;
+      // background-color: red;
     }
-    .downed_item_box.show_bottom_border::after {
+    .downed_item_box:hover::after {
       // border-bottom: 1px solid red;
       content: "";
-      width: calc(100% - 14px);
+      width: calc(100% - 0px);
       height: 2px;
       position: absolute;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: rgba(0, 0, 0, 0.05);
+      left: 0;
+      background: linear-gradient(
+        to right,
+        rgba(#204ddf, 0.36),
+        rgba(#15c951, 0.36)
+      );
     }
   }
 

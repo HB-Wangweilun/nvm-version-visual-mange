@@ -1,4 +1,4 @@
-import { useEffect, useState, version } from "react";
+import { useEffect, useState, useRef } from "react";
 import "./index.scss";
 import {
   getDownedVersion,
@@ -6,6 +6,7 @@ import {
   getCandownVersion,
   installVersion,
   useVersion,
+  unInstallVersion,
 } from "@/utils/nvmCmd";
 import {
   Spinner,
@@ -17,14 +18,21 @@ import {
   ModalBody,
   ModalFooter,
   useDisclosure,
+  addToast,
 } from "@heroui/react";
 import VersionIconUrl from "./images/version.svg";
 import UseIconUrl from "./images/use.svg";
 import UninstallIconUrl from "./images/uninstall.svg";
 import NotVersionIconUrl from "./images/not-version.svg";
+import { confirm } from "@tauri-apps/plugin-dialog";
+import Loading from "../loading";
 
 const Downed = () => {
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  // 使用加载弹窗Ref对象
+  const useLoadingRef = useRef(null);
+
+  // 卸载加载弹窗Ref对象
+  const unInstallRef = useRef(null);
 
   // 已下载版本列表
   const [downedVersions, setDownedVersions] = useState([]);
@@ -48,25 +56,58 @@ const Downed = () => {
       .finally(() => {
         setIsGetDownedVersionsLoading(false);
       });
-
-    // await getNvmVersion().then((res) => {
-    //   console.log(res);
-    // });
-
-    // await getCandownVersion().then((res) => {
-    //   console.log(res);
-    // });
-
-    // await installVersion("17").then((res) => {
-    //   console.log(res);
-    // });
   };
 
   // 使用版本
   const useVersionFunc = async (version) => {
-    onOpen();
-    await useVersion(version).then((res) => {
-      getDownedVersions();
+    const answer = await confirm(`确定要切换至 ${version} 版本吗？`, {
+      title: "提示",
+      kind: "warning",
+    }).then(async (res) => {
+      if (res) {
+        if (useLoadingRef.current) {
+          useLoadingRef.current.onOpen();
+        }
+        await useVersion(version).then((res) => {
+          getDownedVersions();
+          if (useLoadingRef.current) {
+            useLoadingRef.current.onClose();
+            addToast({
+              title: "提示",
+              description: `已切换 ${version} 版本成功！`,
+              color: "success",
+            });
+          }
+        });
+      }
+    });
+  };
+
+  // 卸载版本
+  const unInstallVersionFunc = async (version) => {
+    console.log("卸载版本", version);
+    console.log(downedVersions);
+
+    const answer = await confirm(`确定要卸载 ${version} 版本吗？`, {
+      title: "提示",
+      kind: "warning",
+    }).then(async (res) => {
+      if (res) {
+        if (unInstallRef.current) {
+          unInstallRef.current.onOpen();
+        }
+        await unInstallVersion(version).then((res) => {
+          getDownedVersions();
+          if (unInstallRef.current) {
+            unInstallRef.current.onClose();
+            addToast({
+              title: "提示",
+              description: `已卸载 ${version} 版本成功！`,
+              color: "success",
+            });
+          }
+        });
+      }
     });
   };
 
@@ -76,14 +117,7 @@ const Downed = () => {
         {downedVersions.length > 0 ? (
           <div className="downed_list_box">
             {downedVersions.map((item, index) => (
-              <div
-                className={`downed_item_box ${
-                  index !== downedVersions.length - 1
-                    ? "show_bottom_border"
-                    : ""
-                }`}
-                key={index}
-              >
+              <div className={`downed_item_box`} key={index}>
                 <div className="left_box">
                   <img src={VersionIconUrl} className="icon" />
                   <span className="version_no">{item.version}</span>
@@ -122,6 +156,9 @@ const Downed = () => {
                     color="danger"
                     variant="shadow"
                     size="sm"
+                    onClick={() => {
+                      unInstallVersionFunc(item.version);
+                    }}
                   >
                     <div className="btn_content">
                       <img className="icon uninstall" src={UninstallIconUrl} />
@@ -145,46 +182,11 @@ const Downed = () => {
           </>
         )}
 
-        {/* 使用切换弹窗 */}
-        <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-          <ModalContent>
-            {(onClose) => (
-              <>
-                <ModalHeader className="flex flex-col gap-1">
-                  Modal Title
-                </ModalHeader>
-                <ModalBody>
-                  <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Nullam pulvinar risus non risus hendrerit venenatis.
-                    Pellentesque sit amet hendrerit risus, sed porttitor quam.
-                  </p>
-                  <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Nullam pulvinar risus non risus hendrerit venenatis.
-                    Pellentesque sit amet hendrerit risus, sed porttitor quam.
-                  </p>
-                  <p>
-                    Magna exercitation reprehenderit magna aute tempor cupidatat
-                    consequat elit dolor adipisicing. Mollit dolor eiusmod sunt
-                    ex incididunt cillum quis. Velit duis sit officia eiusmod
-                    Lorem aliqua enim laboris do dolor eiusmod. Et mollit
-                    incididunt nisi consectetur esse laborum eiusmod pariatur
-                    proident Lorem eiusmod et. Culpa deserunt nostrud ad veniam.
-                  </p>
-                </ModalBody>
-                <ModalFooter>
-                  <Button color="danger" variant="light" onPress={onClose}>
-                    Close
-                  </Button>
-                  <Button color="primary" onPress={onClose}>
-                    Action
-                  </Button>
-                </ModalFooter>
-              </>
-            )}
-          </ModalContent>
-        </Modal>
+        {/* 使用加载弹窗 */}
+        <Loading title={"切换版本中"} ref={useLoadingRef} />
+
+        {/* 卸载加载弹窗 */}
+        <Loading title={"卸载版本中"} ref={unInstallRef} />
       </div>
     </>
   );

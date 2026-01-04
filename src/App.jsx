@@ -14,6 +14,7 @@ import {
 } from "./utils/cmdDispose";
 import HeaderTabs from "./components/headerTabs";
 import { getNvmVersion } from "./utils/nvmCmd";
+import { forbiddenF5 } from "./utils/sys";
 
 const App = () => {
   // const [greetMsg, setGreetMsg] = useState("");
@@ -34,6 +35,8 @@ const App = () => {
   const [nvmVersion, setNvmVersion] = useState(null);
 
   useEffect(() => {
+    forbiddenF5();
+
     getNvmVersionFunc();
   }, []);
 

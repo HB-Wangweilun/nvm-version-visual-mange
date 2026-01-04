@@ -7,12 +7,25 @@ import {
   installVersion,
   useVersion,
 } from "@/utils/nvmCmd";
-import { Spinner, Chip, Button } from "@heroui/react";
+import {
+  Spinner,
+  Chip,
+  Button,
+  Modal,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  useDisclosure,
+} from "@heroui/react";
 import VersionIconUrl from "./images/version.svg";
 import UseIconUrl from "./images/use.svg";
 import UninstallIconUrl from "./images/uninstall.svg";
+import NotVersionIconUrl from "./images/not-version.svg";
 
 const Downed = () => {
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
   // 已下载版本列表
   const [downedVersions, setDownedVersions] = useState([]);
 
@@ -44,13 +57,14 @@ const Downed = () => {
     //   console.log(res);
     // });
 
-    await installVersion("17").then((res) => {
-      console.log(res);
-    });
+    // await installVersion("17").then((res) => {
+    //   console.log(res);
+    // });
   };
 
   // 使用版本
   const useVersionFunc = async (version) => {
+    onOpen();
     await useVersion(version).then((res) => {
       getDownedVersions();
     });
@@ -62,7 +76,14 @@ const Downed = () => {
         {downedVersions.length > 0 ? (
           <div className="downed_list_box">
             {downedVersions.map((item, index) => (
-              <div className="downed_item_box" key={index}>
+              <div
+                className={`downed_item_box ${
+                  index !== downedVersions.length - 1
+                    ? "show_bottom_border"
+                    : ""
+                }`}
+                key={index}
+              >
                 <div className="left_box">
                   <img src={VersionIconUrl} className="icon" />
                   <span className="version_no">{item.version}</span>
@@ -112,8 +133,58 @@ const Downed = () => {
             ))}
           </div>
         ) : (
-          <Spinner size="sm" className="loader_box" />
+          <>
+            {isGetDownedVersionsLoading ? (
+              <Spinner size="sm" className="loader_box" />
+            ) : (
+              <div className="not_down_version">
+                <img src={NotVersionIconUrl} className="icon" />
+                <span className="desc">没有已下载版本</span>
+              </div>
+            )}
+          </>
         )}
+
+        {/* 使用切换弹窗 */}
+        <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
+          <ModalContent>
+            {(onClose) => (
+              <>
+                <ModalHeader className="flex flex-col gap-1">
+                  Modal Title
+                </ModalHeader>
+                <ModalBody>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Nullam pulvinar risus non risus hendrerit venenatis.
+                    Pellentesque sit amet hendrerit risus, sed porttitor quam.
+                  </p>
+                  <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Nullam pulvinar risus non risus hendrerit venenatis.
+                    Pellentesque sit amet hendrerit risus, sed porttitor quam.
+                  </p>
+                  <p>
+                    Magna exercitation reprehenderit magna aute tempor cupidatat
+                    consequat elit dolor adipisicing. Mollit dolor eiusmod sunt
+                    ex incididunt cillum quis. Velit duis sit officia eiusmod
+                    Lorem aliqua enim laboris do dolor eiusmod. Et mollit
+                    incididunt nisi consectetur esse laborum eiusmod pariatur
+                    proident Lorem eiusmod et. Culpa deserunt nostrud ad veniam.
+                  </p>
+                </ModalBody>
+                <ModalFooter>
+                  <Button color="danger" variant="light" onPress={onClose}>
+                    Close
+                  </Button>
+                  <Button color="primary" onPress={onClose}>
+                    Action
+                  </Button>
+                </ModalFooter>
+              </>
+            )}
+          </ModalContent>
+        </Modal>
       </div>
     </>
   );

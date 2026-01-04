@@ -10,7 +10,11 @@ export const getDownedVersion = () => {
     Command.create("nvmList", ["list"])
       .execute()
       .then((res) => {
-        resolve(extractExistVersions(res.stdout));
+        if (res.stdout.includes("No installations recognized")) {
+          reject(false);
+        } else {
+          resolve(extractExistVersions(res.stdout));
+        }
       })
       .catch((err) => {
         reject(err);

@@ -82,7 +82,7 @@ const HeaderTabs = ({ checkTab }) => {
             title={
               <div className="flex items-center space-x-2">
                 <DownedIcon />
-                <span>已下载</span>
+                <span>已下载版本</span>
               </div>
             }
             onClick={() => {
@@ -94,7 +94,7 @@ const HeaderTabs = ({ checkTab }) => {
             title={
               <div className="flex items-center space-x-2">
                 <CanDownIcon />
-                <span>可下载</span>
+                <span>可下载版本</span>
               </div>
             }
             onClick={() => {

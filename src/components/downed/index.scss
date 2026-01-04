@@ -7,7 +7,7 @@
   .downed_list_box {
     display: flex;
     flex-direction: column;
-    padding: 16px 6px 6px 6px;
+    padding: 8px 6px 6px 6px;
     width: 100%;
     gap: 2px;
 
@@ -75,6 +75,31 @@
     .downed_item_box:hover {
       background-color: rgba(green, 0.04);
     }
+
+    .downed_item_box.show_bottom_border {
+      position: relative;
+    }
+
+    .downed_item_box::after {
+      content: "";
+      width: 0px;
+      height: 2px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .downed_item_box.show_bottom_border::after {
+      // border-bottom: 1px solid red;
+      content: "";
+      width: calc(100% - 14px);
+      height: 2px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.05);
+    }
   }
 
   .loader_box {
@@ -82,5 +107,27 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+  }
+
+  .not_down_version {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    user-select: none;
+
+    .icon {
+      width: 80px;
+    }
+
+    .desc {
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      color: gray;
+    }
   }
 }
